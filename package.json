@@ -1,0 +1,14 @@
+{
+  "name": "uifactory",
+  "private": true,
+  "type": "module",
+  "description": "Playwright pass for the /uifactory Claude Code skill",
+  "scripts": {
+    "check": "node skills/uifactory/scripts/check.mjs"
+  },
+  "dependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "playwright": "^1.50.0",
+    "puppeteer-core": "^24.0.0"
+  }
+}
