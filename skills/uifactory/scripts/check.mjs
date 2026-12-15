@@ -16,6 +16,11 @@ if (!target) {
 const url = existsSync(target) ? pathToFileURL(resolve(target)).href : target;
 const WIDTHS = [390, 768, 1280, 1440];
 mkdirSync(outDir, { recursive: true });
+// Dev servers keep live-reload sockets open, so networkidle is best-effort.
+const settle = async (p) => {
+  await p.goto(url, { waitUntil: 'load' });
+  await p.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {});
+};
 
 const browser = await chromium.launch();
 const report = { url, screenshots: [], consoleErrors: [], failedRequests: [], brokenLinks: [], axe: [] };
@@ -27,7 +32,7 @@ try {
     page.on('console', (m) => m.type() === 'error' && report.consoleErrors.push(`[${width}] ${m.text()}`));
     page.on('pageerror', (e) => report.consoleErrors.push(`[${width}] ${e.message}`));
     page.on('requestfailed', (r) => report.failedRequests.push(`[${width}] ${r.url()} ${r.failure()?.errorText}`));
-    await page.goto(url, { waitUntil: 'networkidle' });
+    await settle(page);
     // Scroll to the bottom so scroll-triggered and lazy content renders before the shot.
     await page.evaluate(async () => {
       for (let y = 0; y < document.body.scrollHeight; y += 400) {
@@ -62,7 +67,7 @@ try {
 
   const reducedCtx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
   const reduced = await reducedCtx.newPage();
-  await reduced.goto(url, { waitUntil: 'networkidle' });
+  await settle(reduced);
   await reduced.screenshot({ path: `${outDir}/reduced-motion.png` });
   report.screenshots.push(`${outDir}/reduced-motion.png`);
   await reducedCtx.close();

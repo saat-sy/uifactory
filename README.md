@@ -8,7 +8,7 @@ A Claude Code skill that runs one pipeline for websites that look designed, not 
 |---|---|---|---|
 | 1 | Interview → `brief.md` | [grilling](https://github.com/mattpocock/skills) with the [design checklist](skills/uifactory/interview.md) | You confirm the brief |
 | 2 | Design plan | [Hallmark](https://github.com/nutlope/hallmark): theme, shape and signature from the brief | You approve the picks; its tokens lock the design |
-| 3 | Build | Hallmark; [shadcn](https://ui.shadcn.com) for React/Next stacks | Playwright pass |
+| 3 | Build, then lock the design in `DESIGN.md` | Hallmark; [shadcn](https://ui.shadcn.com) for React/Next stacks; Impeccable `document` | Playwright pass |
 | 4 | Signature moment | [genjutsu](https://genjutsu.athevon.dev) `cast`: one moving moment, everything else calm | Playwright pass incl. reduced motion |
 | 5 | Audit | [web-design-guidelines](https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines), then [Impeccable](https://github.com/pbakaus/impeccable) audit + polish | Findings fixed or waived |
 | 6 | Slop score | [unslop-anything](https://github.com/erkamyaman/unslop-anything) | Score ≥ 18/24 |

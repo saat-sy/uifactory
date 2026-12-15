@@ -36,12 +36,14 @@ Write `brief.md` from `<dir>/templates/brief.md`.
 ### 2. Design plan → Hallmark
 Invoke **hallmark** with: "Build from `brief.md`. It answers material, audience, use and tone, so skip the Ask-once step." Pass the brief's references and signature moment. In a redesign, use `/hallmark redesign <target>`.
 Hallmark presents its Picks block (theme, shape, signature) before building.
-**Gate:** the user approves the picks. Hallmark's stamp and `tokens.css` are now the locked design: later stages use those tokens and never introduce new colours or fonts unless the user asks.
+**Gate:** the user approves the picks. Hallmark's stamp and `tokens.css` lock the design for this run (stage 3 writes them into `DESIGN.md` for later runs): later stages use those tokens and never introduce new colours or fonts unless the user asks.
 
 ### 3. Build
 Hallmark builds the hero first, then the page, and runs its own `sloplint --render` sweep.
 - Stack from the brief: plain HTML stays Hallmark's output. For React/Next with shadcn, invoke **shadcn** to scaffold and map Hallmark's tokens onto the shadcn theme; components are restyled to the tokens, never left at shadcn defaults.
 - Missing real content stays a clearly marked placeholder; never invent numbers, quotes or logos.
+
+Then invoke **impeccable** with the `document` sub-command to write `DESIGN.md` at the project root from the built code. `DESIGN.md` is the cross-session lock: Hallmark's pre-flight, Impeccable and shadcn all read it, so later runs and later pages share the design.
 
 **Gate:** Playwright pass (below), then show the user the 390 and 1440 screenshots.
 
