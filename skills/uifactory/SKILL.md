@@ -15,9 +15,9 @@ You are the art director running a pipeline of specialist skills. The bar is a s
 
 | Invocation | Stages |
 |---|---|
-| `/uifactory <idea>` | 1 → 7 |
-| `/uifactory brief` | 1 only, then stop |
-| `/uifactory redesign <path-or-url>` | Playwright pass on the current site, 1 (seeded with what exists), 2 as `/hallmark redesign`, then 3 → 7 |
+| `/uifactory <idea>` | 0 → 7 |
+| `/uifactory brief` | 0 and 1, then stop |
+| `/uifactory redesign <path-or-url>` | Playwright pass on the current site, 0, 1 (seeded with what exists), 2 as `/hallmark redesign`, then 3 → 7 |
 | `/uifactory audit <path-or-url>` | 5 → 7, no design changes beyond the fixes the audits ask for |
 
 If `brief.md` already exists in the project, show it and ask whether to reuse it instead of re-running stage 1.
@@ -28,13 +28,29 @@ Keep `.uifactory/log.md` in the project: one line per stage with its status (don
 
 ## Stages
 
+### 0. Look at the folder
+Before asking anything, find the images already in the project:
+
+```bash
+find . \( -path ./node_modules -o -path ./.git -o -path ./.uifactory -o -path ./dist -o -path ./build \) -prune -o -type f \
+  \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' -o -iname '*.gif' -o -iname '*.avif' -o -iname '*.svg' \) -print
+```
+
+Sort them into two groups:
+- **References** (`refs/`, or anything that is plainly a screenshot of someone else's site): inspiration, never shipped. Open every one with the Read tool and write down what it shows: type, colour, layout, density, photography, motion cues.
+- **Assets** (`assets/`, `public/`, `images/`, logos, photos, product screenshots): material the site uses. Open each one, note what it shows and its size (`file <path>`), and flag anything too small, low quality or off-tone.
+
+Images that fit neither group are asked about in the interview. Reference URLs the user gives later get screenshotted the same way: `node <dir>/scripts/check.mjs <url> .uifactory/refs/<name>` (ignore its issue report), then open the screenshots.
+
+The findings seed the interview: recommended answers cite the images ("your `refs/studio.png` uses a huge serif with tiny captions: take that type scale?").
+
 ### 1. Interview → `brief.md`
-Invoke the **grilling** skill. Its subject: the checklist in `<dir>/interview.md`. Ask the whole frontier per round, numbered, each with a recommended answer, as grilling specifies. Push back on vague answers ("modern", "clean", "sleek") until they are concrete. Facts you can look up (stack, existing files, fonts in use) you look up yourself.
+Invoke the **grilling** skill. Its subject: the checklist in `<dir>/interview.md`, seeded with stage 0's findings. Ask the whole frontier per round, numbered, each with a recommended answer, as grilling specifies. Push back on vague answers ("modern", "clean", "sleek") until they are concrete. Facts you can look up (stack, existing files, fonts in use) you look up yourself.
 Write `brief.md` from `<dir>/templates/brief.md`.
 **Gate:** the user confirms `brief.md`.
 
 ### 2. Design plan → Hallmark
-Invoke **hallmark** with: "Build from `brief.md`. It answers material, audience, use and tone, so skip the Ask-once step." Pass the brief's references and signature moment. In a redesign, use `/hallmark redesign <target>`.
+Invoke **hallmark** with: "Build from `brief.md`. It answers material, audience, use and tone, so skip the Ask-once step." Pass the brief's references (with their image paths, so Hallmark can open them), the asset paths as its material, and the signature moment. In a redesign, use `/hallmark redesign <target>`.
 Hallmark presents its Picks block (theme, shape, signature) before building.
 **Gate:** the user approves the picks. Hallmark's stamp and `tokens.css` lock the design for this run (stage 3 writes them into `DESIGN.md` for later runs): later stages use those tokens and never introduce new colours or fonts unless the user asks.
 

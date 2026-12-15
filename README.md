@@ -6,6 +6,7 @@ A Claude Code skill that runs one pipeline for websites that look designed, not 
 
 | # | Stage | Owner skill | Gate |
 |---|---|---|---|
+| 0 | Look at the folder | uifactory: opens every reference and asset image | — |
 | 1 | Interview → `brief.md` | [grilling](https://github.com/mattpocock/skills) with the [design checklist](skills/uifactory/interview.md) | You confirm the brief |
 | 2 | Design plan | [Hallmark](https://github.com/nutlope/hallmark): theme, shape and signature from the brief | You approve the picks; its tokens lock the design |
 | 3 | Build, then lock the design in `DESIGN.md` | Hallmark; [shadcn](https://ui.shadcn.com) for React/Next stacks; Impeccable `document` | Playwright pass |
@@ -25,7 +26,9 @@ The **Playwright pass** ([`check.mjs`](skills/uifactory/scripts/check.mjs)) take
 /uifactory audit http://localhost:3000
 ```
 
-The brief matters most: bring 2–5 reference sites and say exactly what you like in each. The [brief template](skills/uifactory/templates/brief.md) shows what the interview fills in.
+Drop images into the project before running it: inspiration screenshots in `refs/` (never shipped) and your own photos, logos and product shots in `assets/`. Claude opens every image it finds, and the interview starts from what it saw. Images elsewhere in the project are found too and sorted with you.
+
+The brief matters most: bring 2–5 references and say exactly what you like in each. The [brief template](skills/uifactory/templates/brief.md) shows what the interview fills in.
 
 ## Install
 

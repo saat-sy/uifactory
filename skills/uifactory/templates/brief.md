@@ -7,6 +7,7 @@
 **Stack:** <plain HTML | React + shadcn | Next.js | existing repo at path>
 
 ## References
+Inspiration only, never shipped. Images live in `refs/`.
 - <url or image path>: <exactly what to take from it>
 - <url or image path>: <exactly what to take from it>
 
@@ -21,7 +22,7 @@
 
 ## Content
 - Copy: <provided at path | draft it, marked as draft>
-- Images: <paths | placeholders from Hallmark's library>
+- Images: <asset path → where it goes on the site | placeholders from Hallmark's library>
 - Facts: <numbers, quotes with names, logos given; anything absent stays absent>
 
 ## Constraints
